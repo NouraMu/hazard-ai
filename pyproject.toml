@@ -1,0 +1,50 @@
+[project]
+name = "hazard-capstone"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "branca>=0.8.2",
+    "contextily>=1.7.0",
+    "ee>=0.2",
+    "fastapi>=0.128.0",
+    "folium>=0.20.0",
+    "geoalchemy2>=0.18.1",
+    "geopandas>=1.1.2",
+    "geopy>=2.4.1",
+    "gradio>=6.3.0",
+    "httpx>=0.28.1",
+    "ipywidgets>=8.1.8",
+    "jupyter>=1.1.1",
+    "jupyterlab>=4.5.1",
+    "langchain>=1.2.3",
+    "langchain-openai>=1.1.7",
+    "matplotlib>=3.10.8",
+    "notebook>=7.5.1",
+    "numpy>=2.2.6",
+    "ollama>=0.6.1",
+    "openai>=2.15.0",
+    "opencv-python>=4.11.0.86",
+    "pandas>=2.3.3",
+    "pillow>=12.1.0",
+    "plotly>=6.5.1",
+    "psycopg>=3.3.2",
+    "psycopg2-binary>=2.9.11",
+    "pyproj>=3.7.1",
+    "python-dotenv>=1.2.1",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
+    "shapely>=2.1.2",
+    "sqlalchemy>=2.0.45",
+    "supabase>=2.27.2",
+    "ultralytics>=8.3.252",
+]
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+include-package-data = true
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["my_environment*", "*.egg-info", "__pycache__", "outputs*"]

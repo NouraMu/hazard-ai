@@ -1,0 +1,100 @@
+# ===== Secrets =====
+.env
+.env.*
+*.key
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ===== Virtual Environments =====
+.venv/
+venv/
+my_environment/
+
+# ===== Gradio =====
+.gradio/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== Packaging =====
+*.egg-info/
+
+# ===== IDE =====
+.vscode/
+.idea/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Local test file =====
+services/cv_service/test.py
+
+# CV outputs
+services/cv_service/outputs/
+services/intelligence_service/sinkhole_intelligence_tab.py
+app.ipynb
+
+# Model weights
+services/**/*.pt
+services/**/*.pth
+services/**/*.onnx
+services/intelligence_service/dashboard.ipynb
+services/db_service.ipynb
+
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# =========================
+# Virtual environments
+# =========================
+.venv/
+venv/
+env/
+my_environment/
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+*.ipynb
+
+# =========================
+# Gradio / cache
+# =========================
+.gradio/
+
+# =========================
+# Build / packaging
+# =========================
+*.egg-info/
+dist/
+build/
+
+# =========================
+# OS / editor
+# =========================
+.DS_Store
+.vscode/
+.idea/
+
+# =========================
+# Logs
+# =========================
+*.log
