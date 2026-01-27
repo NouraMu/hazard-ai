@@ -2,7 +2,7 @@
 
 Hathir (حاذر) is an intelligent geospatial hazard analysis system for Saudi Arabia that integrates spatial analytics, computer vision, and artificial intelligence to provide real-time risk awareness and decision support.
 
-This project was developed as a capstone for the **Spatial Data Science Bootcamp at Tuwaiq Academy**.
+Developed by the Hathir Team as part of the **Spatial Data Science Bootcamp at Tuwaiq Academy**.
 
 ---
 
@@ -21,17 +21,46 @@ This project was developed as a capstone for the **Spatial Data Science Bootcamp
 
 ---
 
-## Technologies Used
+## Technologies & Tools
 
+### Artificial Intelligence & Machine Learning
 - Python
-- Gradio
-- Plotly & Folium
-- Computer Vision (YOLOv8)
-- LLMs & RAG
-- Geospatial Analysis (GIS)
 - Machine Learning
+- Computer Vision (YOLOv8)
+- Large Language Models (LLMs)
+- Retrieval-Augmented Generation (RAG)
+- OpenAI API
+
+### Geospatial & Spatial Analytics
+- PostGIS
+- GeoPandas
+- Google Earth Engine
+- GIS & Spatial Analysis
+
+### Data Visualization
+- Plotly
+- Folium
+- Interactive Maps & Charts
+
+### Databases & Backend
+- Supabase (PostgreSQL + PostGIS)
+- SQL
+- Python
+
+### Development & Research Environments
+- Jupyter Notebook
+- Google Colab
+- Visual Studio Code
+
+### Frontend & UI
+- Gradio
+- HTML
+- CSS
+- JavaScript
 
 ---
+
+## Project Structure
 
 ```text
 hazard-capstone/
@@ -39,6 +68,7 @@ hazard-capstone/
 ├── services/
 │   ├── cv_service/
 │   ├── llm_service/
+│   ├── db_service/
 │   ├── intelligence_service/
 │   └── predict_locate_service/
 ├── assets/
@@ -46,3 +76,18 @@ hazard-capstone/
 ├── .gitignore
 └── README.md
 ```
+
+---
+
+## Contributors
+Hathir Team – Spatial Hazard Intelligence Platform
+
+- **[Noura AlMugarry](https://www.linkedin.com/in/noura-al-mugarry)** — Backend Services Integration & Gradio Frontend
+- **[Sara Alsubaie](https://www.linkedin.com/in/saraalsubaiecs)** — Database & Spatial Visualization
+- **[Yazeed Almuhlaki](https://www.linkedin.com/in/yazeed-almuhlaki-0172a4360)** — Computer Vision
+- **[Shadan Althomali](https://www.linkedin.com/in/shadan-althomali-8807bb211)** — LLM Agent & RAG
+
+---
+## License
+
+This project is licensed under the MIT License.
