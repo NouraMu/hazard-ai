@@ -98,6 +98,3 @@ build/
 # Logs
 # =========================
 *.log
-
-pyproject.toml
-assets
