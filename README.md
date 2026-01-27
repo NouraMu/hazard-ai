@@ -21,6 +21,27 @@ Developed by the Hathir Team as part of the **Spatial Data Science Bootcamp at T
 
 ---
 
+## Screenshots
+
+### Hathir Overview
+![Overview](assets/app_screenshots/0.png)
+
+### Spatial Analysis & Visualization
+![Hazard Map](assets/app_screenshots/1.png)
+![Hazard Analysis](assets/app_screenshots/2.png)
+
+### GPS Hazard Locator
+![Hazard Locator](assets/app_screenshots/3.png)
+![Hazard Locator Map](assets/app_screenshots/4.png)
+
+### AI Assistant (LLM + RAG)
+![LLM Assistant](assets/app_screenshots/5.png)
+
+### Sinkhole Intelligence
+![Sinkhole Intelligence](assets/app_screenshots/6.png)
+
+---
+
 ## Technologies & Tools
 
 ### Artificial Intelligence & Machine Learning
