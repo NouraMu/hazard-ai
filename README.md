@@ -1,3 +1,9 @@
+---
+title: hathir
+app_file: app.py
+sdk: gradio
+sdk_version: 6.1.0
+---
 # Hathir (حاذر) – Spatial Hazard Intelligence Platform
 
 Hathir (حاذر) is an intelligent geospatial hazard analysis system for Saudi Arabia that integrates spatial analytics, computer vision, and artificial intelligence to provide real-time risk awareness and decision support.

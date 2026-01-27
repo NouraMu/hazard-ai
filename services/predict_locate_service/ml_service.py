@@ -15,10 +15,12 @@ _scaler = None
 _le_hazard = None
 
 load_dotenv()
-
-DB_URL = os.getenv("DATABASE_URL")
-if not DB_URL:
-    raise RuntimeError("DATABASE_URL is missing in .env")
+def get_db_url():
+    load_dotenv()
+    db_url = os.getenv("DATABASE_URL")
+    if not db_url:
+        raise RuntimeError("DATABASE_URL is missing in .env")
+    return db_url
 
 def load_hazard_data():
     """Load hazard data from database"""
@@ -31,7 +33,8 @@ def load_hazard_data():
 
     # Create SQL Alchemy engine, it is the translator to geopandas
 
-    engine = create_engine(DB_URL, pool_pre_ping=True)
+    engine = create_engine(get_db_url(), pool_pre_ping=True)
+
 
     query = """
     SELECT
@@ -73,7 +76,6 @@ def train_ml_model():
     )
     df['coastal_distance'] = abs(df['point_lon'] - 39)
     df['gulf_distance'] = abs(df['point_lon'] - 50)
-
     # Encode target
     _le_hazard = LabelEncoder()
     df['hazard_target'] = _le_hazard.fit_transform(df['point_hazard_type'])
