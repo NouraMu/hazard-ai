@@ -52,9 +52,9 @@ def load_hazard_data():
     return _df_hazards
 
 # Load data
-print("Loading hazard data...")
-df_hazards = load_hazard_data()
-print(f"Loaded {len(df_hazards):,} hazard points")
+#print("Loading hazard data...")
+#df_hazards = load_hazard_data()
+#print(f"Loaded {len(df_hazards):,} hazard points")
 
 def train_ml_model():
     """Train the hazard type prediction model"""
@@ -107,7 +107,7 @@ def train_ml_model():
     return _ml_model, _scaler, _le_hazard
 
 # Train model
-print("Training ML model:")
+#print("Training ML model:")
 model, scaler, le_hazard = train_ml_model()
 
 # Hazard Predictor Function
@@ -139,59 +139,59 @@ def predict_hazard_type(lat, lon):
     hazard_type = le_hazard.inverse_transform([prediction])[0]
     confidence = max(probabilities) * 100
 
-    # Hazard info
+    # Hazard info (without icons for display)
     hazard_info = {
-        'quarry': {'icon': '🏭', 'risk': 'Falling rocks, unstable ground'},
-        'cliff': {'icon': '🏔️', 'risk': 'Falls, rockslides'},
-        'dam': {'icon': '🌊', 'risk': 'Flooding downstream'},
-        'cave_entrance': {'icon': '🕳️', 'risk': 'Falls, getting lost'},
-        'sinkhole': {'icon': '⭕', 'risk': 'Sudden ground collapse'}
+        'quarry': {'risk': 'Falling rocks, unstable ground'},
+        'cliff': {'risk': 'Falls, rockslides'},
+        'dam': {'risk': 'Flooding downstream'},
+        'cave_entrance': {'risk': 'Falls, getting lost'},
+        'sinkhole': {'risk': 'Sudden ground collapse'}
     }
 
-    info = hazard_info.get(hazard_type, {'icon': '⚠️', 'risk': 'Unknown'})
+    info = hazard_info.get(hazard_type, {'risk': 'Unknown'})
 
-    # Build results HTML
+    # Build results HTML with light mode
     results = f"""
-    <div style="font-family: Arial, sans-serif;">
-        <h3>📍 Your Location: {lat:.4f}, {lon:.4f}</h3>
-        <h3>🤖 ML Prediction Result:</h3>
+    <div style="font-family: Arial, sans-serif; color: #333;">
+        <h3 style="color: #2c3e50;">Your Location: {lat:.4f}, {lon:.4f}</h3>
+        <h3 style="color: #2c3e50;">ML Prediction Result:</h3>
 
-        <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-                    padding: 30px; border-radius: 15px; text-align: center; margin: 15px 0;">
-            <div style="font-size: 60px;">{info['icon']}</div>
-            <h2 style="color: white; margin: 15px 0;">{hazard_type.replace('_', ' ').upper()}</h2>
-            <div style="background: #0f3460; padding: 12px 25px; border-radius: 25px; display: inline-block;">
-                <span style="color: #e94560; font-size: 28px; font-weight: bold;">{confidence:.1f}%</span>
-                <span style="color: #aaa; margin-left: 8px;">confidence</span>
+        <div style="background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+                    padding: 30px; border-radius: 15px; text-align: center; margin: 15px 0;
+                    border: 2px solid #d0d7de;">
+            <h2 style="color: #2c3e50; margin: 15px 0; font-size: 32px;">{hazard_type.replace('_', ' ').upper()}</h2>
+            <div style="background: #ffffff; padding: 12px 25px; border-radius: 25px; display: inline-block;
+                        border: 2px solid #3498db; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <span style="color: #e74c3c; font-size: 28px; font-weight: bold;">{confidence:.1f}%</span>
+                <span style="color: #555; margin-left: 8px;">confidence</span>
             </div>
-            <p style="color: #888; margin-top: 15px;">⚠️ Risk: {info['risk']}</p>
+            <p style="color: #555; margin-top: 15px; font-weight: 500;">Risk: {info['risk']}</p>
         </div>
 
-        <h4>📊 All Probabilities:</h4>
+        <h4 style="color: #2c3e50;">All Probabilities:</h4>
     """
 
     for i, h_type in enumerate(le_hazard.classes_):
         prob = probabilities[i] * 100
-        h_info = hazard_info.get(h_type, {'icon': '⚠️'})
         bar_width = int(prob * 2)
 
         results += f"""
         <div style="margin: 8px 0;">
-            <span style="display: inline-block; width: 120px;">{h_info['icon']} {h_type.replace('_', ' ')}</span>
-            <div style="display: inline-block; width: 200px; height: 20px; background: #eee; border-radius: 10px; overflow: hidden;">
+            <span style="display: inline-block; width: 150px; color: #2c3e50; font-weight: 500;">{h_type.replace('_', ' ').title()}</span>
+            <div style="display: inline-block; width: 200px; height: 20px; background: #e8eef5; border-radius: 10px; overflow: hidden; border: 1px solid #d0d7de;">
                 <div style="width: {bar_width}px; height: 100%; background: linear-gradient(90deg, #3498db, #9b59b6);"></div>
             </div>
-            <span style="margin-left: 10px; font-weight: bold;">{prob:.1f}%</span>
+            <span style="margin-left: 10px; font-weight: bold; color: #2c3e50;">{prob:.1f}%</span>
         </div>
         """
 
     results += """
-        <div style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 10px; font-size: 12px; color: #666;">
-            <b> How this works:</b> This ML model analyzes geographic coordinates to predict
+        <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; 
+                    font-size: 12px; color: #555; border: 1px solid #dee2e6;">
+            <b style="color: #2c3e50;">How this works:</b> This ML model analyzes geographic coordinates to predict
             what type of hazard is most likely at this location.
         </div>
     </div>
     """
 
     return results, ""
-

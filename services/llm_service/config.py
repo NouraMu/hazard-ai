@@ -5,9 +5,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Add project root to path so we can import env.py
-#sys.path.append("C:/Users/noura/SDS Bootcamp/hazard_capstone")
-
 # Import environment variables from env.py
 try:   
     SUPABASE_URL = os.getenv("SUPABASE_URL")

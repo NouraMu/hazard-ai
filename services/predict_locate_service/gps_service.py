@@ -4,6 +4,18 @@ import pandas as pd
 from sqlalchemy import create_engine
 from math import radians, cos, sin, asin, sqrt
 import folium
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DB_URL = os.getenv("DATABASE_URL")
+if not DB_URL:
+    raise RuntimeError("DATABASE_URL is missing in .env")
+
+# Create SQL Alchemy engine, it is the translator to geopandas
+
+engine = create_engine(DB_URL, pool_pre_ping=True)
 
 # Cache for hazard data (loaded once)
 _df_hazards = None
@@ -15,9 +27,6 @@ def load_hazard_data():
     if _df_hazards is not None:
         return _df_hazards
     
-    db_conn_url = 'postgresql://postgres.hmyuktoemvzbgooypmdb:SpatialDataScience2025@aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres'  # TODO: Replace with your actual connection string
-    engine = create_engine(db_conn_url)
-
     query = """
     SELECT
         point_id,
@@ -162,4 +171,3 @@ def update_location_status(lat, lon):
 def use_manual_coordinates(lat, lon):
     """Use manually entered coordinates"""
     return lat, lon, f"✅ **Using manual location:** {lat:.4f}, {lon:.4f}"
-

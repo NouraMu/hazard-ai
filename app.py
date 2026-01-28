@@ -1,7 +1,5 @@
 import base64
 from pathlib import Path
-import json
-
 import gradio as gr
 import numpy as np
 from PIL import Image
@@ -9,7 +7,7 @@ from io import BytesIO
 import plotly.graph_objects as go
 
 from services.cv_service.live_detection_service import predict_live_frame
-from services.db_service import (
+from services.db_service.db_service import (
     clustered_hazard_map,
     heatmap_hazards,
     radar_hazard_risk,
@@ -171,7 +169,7 @@ def get_sinkhole_service():
         _sinkhole_service = SinkholeIntelligenceService()
         success, error = _sinkhole_service.initialize()
         if not success:
-            print(f"❌ Sinkhole service initialization failed: {error}")
+            print(f"[ERROR] Sinkhole service initialization failed: {error}")
     
     return _sinkhole_service
 
@@ -294,7 +292,7 @@ def create_simple_3d_plot(result, z_exag, color_mode):
         ])
         
         fig.update_layout(
-            template="plotly_dark",
+            template="plotly_white",
             scene=dict(
                 xaxis_title="Longitude",
                 yaxis_title="Latitude",
@@ -393,11 +391,11 @@ with gr.Blocks() as app:
             <div style="text-align:center; padding: 20px 15px; max-width:900px; margin:auto;">
             
                 <p class="intro-text intro-en">
-                    Hathir combines Spatial Analysis and Artificial Intelligence to provide real-time hazard awareness across Saudi Arabia.
+                    AI-powered platform for real-time geospatial hazard analysis in Saudi Arabia.
                 </p>
             
                 <p class="intro-text intro-ar">
-                حاذر منصة ذكية لتحليل المخاطر الجغرافية ورصدها في الوقت الفعلي في المملكة العربية السعودية.
+                حاذر منصة ذكية لتحليل المخاطر الجيومكانية ورصدها في الوقت الفعلي في المملكة.
                 </p>
             
             </div>
@@ -659,7 +657,7 @@ with gr.Blocks() as app:
                         lon_box = gr.Number(label="Longitude", interactive=True)
 
                     gr.Markdown("---")
-                    gr.Markdown("#### ✏️ Or Enter Manually")
+                    gr.Markdown("#### Or Enter Manually")
                     with gr.Row():
                         manual_lat = gr.Number(label="Latitude", value=24.7136)
                         manual_lon = gr.Number(label="Longitude", value=46.6753)
@@ -670,28 +668,28 @@ with gr.Blocks() as app:
 
                     # TWO SEPARATE BUTTONS
 
-                    gr.Markdown("#### 🎯 Choose Action")
-                    search_btn = gr.Button("🔍 Find Nearest Hazards (Database)", variant="secondary", size="lg")
-                    predict_btn = gr.Button("🤖 Predict Hazard Type (ML Model)", variant="secondary", size="lg")
+                    gr.Markdown("#### Choose Action")
+                    search_btn = gr.Button("Find Nearest Hazards (Database)", variant="secondary", size="lg")
+                    predict_btn = gr.Button("Predict Hazard Type (ML Model)", variant="secondary", size="lg")
 
 
                     # FEATURE COMPARISON
 
                     gr.Markdown("""
                     ---
-                    #### 🔄 What's the difference?
+                    #### What's the difference?
 
                     | Feature | Description |
                     |---------|-------------|
-                    | 🔍 **Find Nearest** | Searches database for actual recorded hazards near you |
-                    | 🤖 **Predict Type** | Uses AI to predict what hazard type could exist here |
+                    | **Find Nearest** | Searches database for actual recorded hazards near you |
+                    | **Predict Type** | Uses AI to predict what hazard type could exist here |
                     """)
 
 
                 # RESULTS SECTION
 
                 with gr.Column(scale=2):
-                    gr.Markdown("### 📊 Results")
+                    gr.Markdown("### Results")
                     results_html = gr.HTML()
                     map_html = gr.HTML()
 
@@ -1106,7 +1104,7 @@ with gr.Blocks() as app:
                     </div>
                     {click_js}
                     <p style='text-align:center; margin-top:10px; font-weight:600; color:#40798c;'>
-                        ✨ <b>{len(candidates)}</b> sinkhole candidates loaded | Click anywhere on the map to capture coordinates 📍
+                        <b>{len(candidates)}</b> sinkhole candidates loaded | Click anywhere on the map to capture coordinates
                     </p>
                     """
                     
@@ -1339,6 +1337,8 @@ if __name__ == "__main__":
             input_placeholder_color="*neutral_400",
         ),
         css="""
+        
+
         :root {
             --ink-black: #0b2027;
             --cerulean: #40798c;
@@ -1346,9 +1346,20 @@ if __name__ == "__main__":
             --ash-grey: #cfd7c7;
             --cornsilk: #f6f1d1;
         }
+        /* FORCE LIGHT MODE - Prevent dark mode from affecting the app */
+        * { 
+            color-scheme: light !important; 
+        }
+        html, body {
+            background-color: white !important;
+            color: #0b2027 !important;
+        }
+        p, label, span, div, h1, h2, h3, h4, h5, h6 { 
+            color: var(--ink-black) !important; 
+        }
 
         .gradio-container { background: var(--cornsilk) !important; font-family: 'Inter', sans-serif; }
-
+        
         .app-header {
             background: linear-gradient(135deg, var(--cerulean), var(--tropical-teal));
             padding: 2.5rem;

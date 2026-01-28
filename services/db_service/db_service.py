@@ -1,5 +1,3 @@
-import psycopg2
-import random
 import pandas as pd
 import numpy as np
 import geopandas as gpd
@@ -8,35 +6,21 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import matplotlib.pyplot as plt
-import seaborn as sns
 import folium
 from folium.plugins import MarkerCluster, HeatMap, MiniMap
 from IPython.display import display, HTML
-import requests, json
-from math import radians, sin, cos, asin, sqrt
+import os
+from dotenv import load_dotenv
 
-conn = psycopg2.connect(
-    host="aws-1-ap-northeast-1.pooler.supabase.com",
-    port=6543,
-    dbname="postgres",
-    user="postgres.hmyuktoemvzbgooypmdb",
-    password="SpatialDataScience2025",
-    sslmode="require"
-)
+load_dotenv()
 
-cur = conn.cursor()
-cur.execute("SELECT PostGIS_Version();")
-print(cur.fetchone())
+DB_URL = os.getenv("DATABASE_URL")
+if not DB_URL:
+    raise RuntimeError("DATABASE_URL is missing in .env")
 
-cur.close()
-conn.close()
+# Create SQL Alchemy engine, it is the translator to geopandas
 
-
-# Database connection string | Format: 'postgresql://user:password@host:port/database'
-db_conn_url = 'postgresql://postgres.hmyuktoemvzbgooypmdb:SpatialDataScience2025@aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres'
-
-# Create SQL Alchemy engine, it is the translator to pandas
-engine = create_engine(db_conn_url)
+engine = create_engine(DB_URL, pool_pre_ping=True)
 
 def get_hazard_points():
     gdf_hazard = gpd.read_postgis(

@@ -7,7 +7,7 @@ import numpy as np
 import cv2
 import pandas as pd
 from ultralytics import YOLO
-from services.db_service import insert_detection
+from services.db_service.db_service import insert_detection
 
 # Resolve project root safely
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
